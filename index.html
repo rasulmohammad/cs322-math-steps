@@ -324,4 +324,6 @@ const Q=[['A shelf of length n takes 2 kinds of width-1 books and 3 kinds of wid
 $('#pq').innerHTML=Q.map(([q,a,f],i)=>`<details><summary>${q}</summary><p>${T(a)}</p>${f?`<p><button type="button" data-q="${i}">Open in solver</button></p>`:''}</details>`).join('');
 $('#pq').onclick=e=>{const b=e.target.closest('[data-q]');if(b)$(Q[b.dataset.q][2]()).scrollIntoView()};
 rec();strs();pig();beads();dc();
-}</script></body></html>
+}</script><style>.swipe{font-size:13px;color:var(--soft,#777);margin:4px 0 0}</style>
+<script>{const add=()=>{for(const s of document.querySelectorAll('.scroll')){const n=s.nextElementSibling,has=n&&n.classList.contains('swipe'),need=s.clientWidth>0&&s.scrollWidth>s.clientWidth+4;if(need&&!has){const p=document.createElement('p');p.className='swipe';p.textContent='Swipe sideways to see the rest \u2192';s.after(p)}else if(!need&&has)n.remove()}};addEventListener('load',add);addEventListener('resize',add);document.addEventListener('toggle',()=>setTimeout(add,50),true);setTimeout(add,800)}</script>
+</body></html>
